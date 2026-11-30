@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --powder-blue-50: #f4f9fd;
+    --powder-blue-100: #e7f2fa;
+    --powder-blue-200: #cde4f5;
+    --powder-blue-300: #a4ceee;
+    --powder-blue-500: #3b9cd9;
+    --silver-50: #f8fafc;
+    --silver-100: #f1f5f9;
+    --silver-200: #e2e8f0;
+    --silver-300: #cbd5e1;
+    --silver-400: #94a3b8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar for calm feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Ambient breathing light orbs */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(-18px, 20px, 0) scale(0.96);
+  }
+}
+
+.aura-orb {
+  animation: ambientDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.aura-orb-delayed {
+  animation: ambientDrift 22s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+/* Luminous sky-cerulean metallic text shimmer for kinetic accent words */
+@keyframes auraShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aura-text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #0284c7 0%,
+    #38bdf8 28%,
+    #0f172a 52%,
+    #0284c7 76%,
+    #38bdf8 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: auraShimmer 7.5s ease-in-out infinite;
+}
+
+.aura-text-shimmer-light {
+  background-image: linear-gradient(
+    110deg,
+    #e0f2fe 0%,
+    #7dd3fc 30%,
+    #ffffff 55%,
+    #38bdf8 80%,
+    #e0f2fe 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: auraShimmer 7.5s ease-in-out infinite;
+}
+
+/* Subtle specular hover sweep across primary luxury buttons */
+.aura-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.aura-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.aura-btn-sheen:hover::after {
+  left: 155%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aura-orb,
+  .aura-orb-delayed,
+  .aura-text-shimmer,
+  .aura-text-shimmer-light {
+    animation: none;
+  }
+}

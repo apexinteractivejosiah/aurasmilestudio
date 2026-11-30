@@ -1,0 +1,6 @@
+{
+  "name": "AuraSmile Studio",
+  "description": "Boutique cosmetic dentistry offering porcelain veneers, Invisalign, personalized smile assessments, transparent pricing estimation, and seamless new patient booking in a serene clinical sanctuary.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
